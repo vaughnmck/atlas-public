@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas — Projection &amp; Engines</title>
+  <link rel="stylesheet" href="interview.css">
+  <script src="interview.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <a class="brand" href="./" aria-label="Atlas home">ATLAS</a>
+    <nav aria-label="Boards">
+      <button class="board-tab" type="button" data-board="10" aria-pressed="true">Projection</button>
+      <button class="board-tab" type="button" data-board="12" aria-pressed="false">Engines</button>
+    </nav>
+    <button class="source-button" id="open-sources" type="button">Sources &amp; dates</button>
+  </header>
+
+  <main class="map-area">
+    <iframe id="atlas-map" title="Interactive Atlas market map"></iframe>
+    <div class="loading" id="loading" role="status">Opening Atlas…</div>
+    <div class="error" id="error" role="alert" hidden>
+      <h1>Atlas couldn’t start</h1>
+      <p id="error-message"></p>
+      <button type="button" id="reload">Reload</button>
+    </div>
+    <div class="map-tools" aria-label="Map controls">
+      <div class="scale-tools" role="group" aria-label="Chart scale">
+        <button class="scale-button" type="button" data-scale="log" aria-pressed="true" title="Logarithmic scale">Log</button>
+        <button class="scale-button" type="button" data-scale="lin" aria-pressed="false" title="Linear scale">Linear</button>
+      </div>
+      <span class="tool-separator" aria-hidden="true"></span>
+      <button type="button" data-action="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button type="button" data-action="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" data-action="reset" aria-label="Reset view" title="Reset view (R)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/><circle cx="10" cy="10" r="2"/></svg>
+      </button>
+      <button type="button" data-action="rotate" aria-label="Rotate view" title="Rotate view">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.5 6.5 0 0 1 12-2l1 2m0-4v4h-4M16 12a6.5 6.5 0 0 1-12 2l-1-2m0 4v-4h4"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    <span id="board-basis">Spend by subject and form</span>
+    <span class="snapshot">Saved research snapshot</span>
+  </footer>
+
+  <dialog id="sources">
+    <div class="dialog-title"><h1>Sources &amp; dates</h1><button id="close-sources" type="button" aria-label="Close source details">×</button></div>
+    <h2 id="source-board">Projection</h2>
+    <p id="source-unit"></p>
+    <h2>Observation dates</h2>
+    <p id="source-date"></p>
+    <h2>Reading the map</h2>
+    <p>Existing spend combines compatible, available tracked-venue and incumbent figures, including authored estimates. Partial coverage excludes missing components. Unmet demand is shown separately.</p>
+    <p id="source-claim" class="source-claim"></p>
+    <p id="source-reference" hidden></p>
+  </dialog>
+</body>
+</html>
