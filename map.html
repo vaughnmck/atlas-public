@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="robots" content="noindex, nofollow, noarchive"><title>Atlas map</title><base href="./"><script type="importmap">{"imports":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"./interview-assets/three.module.js","https://unpkg.com/three@0.160.0/build/three.module.js":"./interview-assets/three.module.js","https://esm.sh/three@0.160.0":"./interview-assets/three.module.js"}}</script><link rel="stylesheet" href="interview-cell.css?v=4f720e849731"><style>
+<head><meta name="robots" content="noindex, nofollow, noarchive"><title>Atlas map</title><base href="./"><script type="importmap">{"imports":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"./interview-assets/three.module.js","https://unpkg.com/three@0.160.0/build/three.module.js":"./interview-assets/three.module.js","https://esm.sh/three@0.160.0":"./interview-assets/three.module.js"}}</script><link rel="stylesheet" href="interview-cell.css?v=64dcf57ee6cd"><style>
     [data-screen-label] > div:nth-child(2), [data-board-rail], [data-map-controls], [data-board-nav] { display:none!important; }
     [data-map-legend] { bottom:16px!important; left:18px!important; max-width:calc(100vw - 210px); padding:10px 12px!important; box-shadow:none!important; }
     [data-map-legend] > div:first-child { display:none!important; }
@@ -79,10 +79,14 @@ a{color:#0b0f15;text-decoration:none}a:hover{color:#383f4c;text-decoration:under
       </sc-for>
     </div>
   </div>
+  <sc-if value="{{ hasTam }}" hint-placeholder-val="{{ false }}">
   <details class="interview-overview" data-interview-overview="1" open="open">
     <summary>Annual spend estimates</summary>
     <div class="overview-content">
-      <div class="overview-row overview-incumbents"><span>Incumbents</span><strong>{{ tamSub }}</strong></div>
+      <div class="overview-incumbents">
+        <div class="overview-headline"><strong>{{ tamSub }}</strong><span>{{ tamPer }}</span></div>
+        <span>Incumbents</span>
+      </div>
       <sc-for list="{{ iOverviewRows }}" as="row" hint-placeholder-count="6">
         <div class="overview-row" title="{{ row.basis }}">
           <span><i style="background:{{ row.color }}"></i>{{ row.label }}</span><strong>{{ row.value }}</strong>
@@ -99,6 +103,7 @@ a{color:#0b0f15;text-decoration:none}a:hover{color:#383f4c;text-decoration:under
       <p>Select a cell for its figures.</p>
     </div>
   </details>
+  </sc-if>
   <div data-map-controls="1" style="position:absolute;bottom:12px;right:{{ chromeRight }};z-index:5;display:flex;align-items:center;gap:4px;background:#E9EEF4;transition:right .18s ease;border:1px solid #d0d5df;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.07);padding:4px">
     <span style="font-family:Archivo,sans-serif;font-size:9px;color:#4b5362;letter-spacing:.07em;padding:0 5px">VIEW</span>
     <sc-for list="{{ corners }}" as="cn" hint-placeholder-count="2">
@@ -1976,7 +1981,7 @@ class Component extends DCLogic {
     const GRPS=(grp?(Array.isArray(grp)?grp:[grp]):[this.contGroup]).filter(Boolean);
     if(!mnt||!cam||!THREE||!GRPS.length)return 44;
     const W=mnt.clientWidth, H=mnt.clientHeight, asp=W/H;
-    const availW=Math.max(200,W-76), availH=Math.max(200,H-112);
+    const availW=Math.max(200,W-(W>680?300:76)), availH=Math.max(200,H-112);
     const b=new THREE.Box3();
     // visibility has to be tested UP THE PARENT CHAIN. Boards are hidden by flipping the group's
     // `visible`, and the children keep their own flag set — so an object-only test measured every
@@ -2011,7 +2016,7 @@ class Component extends DCLogic {
         x0=Math.min(x0,px); x1=Math.max(x1,px); y0=Math.min(y0,py); y1=Math.max(y1,py); });
       zoom=Math.max(6,Math.min(96,zoom*Math.min(availW/(x1-x0),availH/(y1-y0))));
       // recentre in the free area, not the raw canvas — the right rail eats 268px
-      const wantX=W/2, wantY=(24+(H-56))/2;
+      const wantX=W>680?(12+(W-268))/2:W/2, wantY=(24+(H-56))/2;
       const ex=wantX-(x0+x1)/2, ey=wantY-(y0+y1)/2;
       // MEASURE the pixel response of a unit move in world X and Z rather than deriving it from
       // the view angle. The analytic version used k=1/zoom, but world-units-per-pixel is really
