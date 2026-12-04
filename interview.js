@@ -92,7 +92,7 @@ async function start() {
     boardData = await response.json();
     document.getElementById('source-date').textContent = boardData.asOfBasis;
     showBoard(selectedBoard);
-    frame.src = 'map.html';
+    frame.src = 'map.html?v=9c79ccd9104d';
   } catch (error) { showError(error.message); }
 }
 start();
