@@ -38,7 +38,25 @@
 .cell-breakdown .cell-figure-row { color: #313945; }
 .cell-reference { padding: 0; background: transparent; border: 0; color: #313945; text-decoration: underline; text-underline-offset: 2px; font: inherit; text-align: left; cursor: pointer; }
 .cell-panel button:focus-visible, .cell-panel summary:focus-visible { outline: 2px solid #244e88; outline-offset: 3px; }
+.interview-overview { position: absolute; top: 12px; left: 12px; z-index: 6; width: 224px; box-sizing: border-box; background: rgba(255,255,255,.97); border: 1px solid #d0d5df; border-radius: 5px; color: #313945; font: 12px/1.4 Archivo,sans-serif; }
+.interview-overview > summary { cursor: pointer; padding: 10px 12px; font-size: 12px; font-weight: 600; }
+.overview-content { padding: 0 12px 10px; }
+.overview-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 0; }
+.overview-row > span { display: inline-flex; align-items: center; gap: 6px; }
+.overview-row i { display: inline-block; width: 8px; height: 8px; flex: none; box-shadow: inset 0 0 0 1px #31394533; }
+.overview-row strong { font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.overview-incumbents { padding: 6px 0 9px; margin-bottom: 3px; border-bottom: 1px solid #d3d8e1; }
+.overview-incumbents strong { font-size: 21px; }
+.overview-content p { margin: 8px 0 0; color: #667180; font-size: 10px; line-height: 1.4; }
+.overview-scale { display: flex; align-items: center; gap: 10px; padding-top: 12px; margin-top: 10px; border-top: 1px solid #d3d8e1; }
+.overview-scale > span { font-size: 10px; color: #5b6474; }
+.overview-ruler { position: relative; flex: 1; height: 54px; margin: 6px 0 14px; border-left: 1px solid #5b6474; }
+.overview-ruler > div > span { background: #fff; padding-left: 3px; font-size: 10px; line-height: 1; transform: translateY(-50%); }
+.overview-zero { position: absolute; bottom: 0; left: -1px; right: 0; height: 0; border-top: 1px solid #5b6474; text-align: right; }
+.overview-ruler > .overview-zero > span { display: inline-block; padding-top: 3px; transform: none; }
+.interview-overview summary:focus-visible { outline: 2px solid #244e88; outline-offset: 2px; }
 @media (max-width: 680px) {
+  .interview-overview { width: 194px; top: 8px; left: 8px; font-size: 11px; }
   .cell-content { padding: 16px 18px 80px; }
   .cell-header button { width: 36px; height: 36px; }
   .cell-disclosure > summary { min-height: 44px; }

@@ -79,6 +79,26 @@ a{color:#0b0f15;text-decoration:none}a:hover{color:#383f4c;text-decoration:under
       </sc-for>
     </div>
   </div>
+  <details class="interview-overview" data-interview-overview="1" open>
+    <summary>Annual spend estimates</summary>
+    <div class="overview-content">
+      <div class="overview-row overview-incumbents"><span>Incumbents</span><strong>{{ tamSub }}</strong></div>
+      <sc-for list="{{ iOverviewRows }}" as="row" hint-placeholder-count="6">
+        <div class="overview-row" title="{{ row.basis }}">
+          <span><i style="background:{{ row.color }}"></i>{{ row.label }}</span><strong>{{ row.value }}</strong>
+        </div>
+      </sc-for>
+      <p>Separate estimates; source windows differ.</p>
+      <div class="overview-scale">
+        <span>Bar height · {{ iScaleLabel }}<br>USD / year</span>
+        <div class="overview-ruler">
+          <sc-for list="{{ iHeightKeys }}" as="tick" hint-placeholder-count="4"><div style="{{ tick.style }}"><span>{{ tick.label }}</span></div></sc-for>
+          <div class="overview-zero"><span>$0</span></div>
+        </div>
+      </div>
+      <p>Select a cell for its figures.</p>
+    </div>
+  </details>
   <div data-map-controls="1" style="position:absolute;bottom:12px;right:{{ chromeRight }};z-index:5;display:flex;align-items:center;gap:4px;background:#E9EEF4;transition:right .18s ease;border:1px solid #d0d5df;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.07);padding:4px">
     <span style="font-family:Archivo,sans-serif;font-size:9px;color:#4b5362;letter-spacing:.07em;padding:0 5px">VIEW</span>
     <sc-for list="{{ corners }}" as="cn" hint-placeholder-count="2">
@@ -482,6 +502,18 @@ a{color:#0b0f15;text-decoration:none}a:hover{color:#383f4c;text-decoration:under
 class Component extends DCLogic {
   interviewLabel(value){
     return String(value||'').split(' · ')[0].replace(/\s+\(you\)$/,'');
+  }
+  interviewOverviewRows(tam){
+    return (tam?.rows||[]).map(row=>({
+      label:this.interviewLabel(row.label)+(row.label.includes('CLOB fees only')?' fees only':''),
+      value:row.v,color:row.c,basis:row.label
+    }));
+  }
+  interviewHeightKeys(scale){
+    const mx=this.scaleMax()||1,top=this.hUsd(mx)||1;
+    const hi=Math.floor(Math.log10(mx));
+    const values=scale==='lin'?[.25,.5,.75,1].map(f=>f*mx):[hi,hi-1,hi-2,hi-3].map(e=>Math.pow(10,e)).filter(v=>v<=mx);
+    return values.map(v=>({label:this.fB(v),style:{position:'absolute',left:'0',right:'0',bottom:Math.round(Math.min(1,this.hUsd(v)/top)*54)+'px',borderTop:'1px dotted #5B6474',display:'flex',justifyContent:'flex-end'}}));
   }
   interviewHeading(value){
     const text=String(value||'').trim();
@@ -3449,7 +3481,7 @@ class Component extends DCLogic {
         .map((x,i)=>({...x, title:x.label+(Component.HIDDEN_PRESETS.has(x.n)
           ? ' · off the nav · shift+'+x.n
           : (i<10?' · press '+((i+1)%10):''))})),
-      ...d, dUsd:this.interviewHeading(d.dUsd), ...this.interviewCell(d,c) };
+      ...d, dUsd:this.interviewHeading(d.dUsd), ...this.interviewCell(d,c), iOverviewRows:this.interviewOverviewRows(tam), iHeightKeys:this.interviewHeightKeys(s.scale), iScaleLabel:s.scale==='log'?'Log':'Linear' };
   }
 }
 </script>
