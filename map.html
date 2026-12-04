@@ -1303,15 +1303,12 @@ class Component extends DCLogic {
         grp.add(m); rec.labels.push(m); return m; };
       const placeLabel=(m,px,pz,axis)=>{ m.position.set(px,.012,pz);
         if(axis){ m.material.opacity=.72; rec.axisLabels[axis.kind][axis.i]=m;
-          // The strip spans the row (or column) end to end and is exactly one pitch across, so the
-          // strips tile with no gap: dragging down the board hands the highlight straight from one
-          // row to the next instead of dropping out between the label and the grid.
-          const W=PW+5.5, D=nz*pitch+1.4+5.5;
-          const hp=new THREE.Mesh(new THREE.PlaneGeometry(axis.kind==='row'?W:pitch,
-                                                          axis.kind==='row'?pitch:D),
+          // Axis interactions belong to the printed label. A board-wide strip lets empty
+          // squares fall through to a chamber total instead of their own cell interaction.
+          const hp=new THREE.Mesh(new THREE.PlaneGeometry(m.userData.qw+.24,m.userData.qh+.16),
             new THREE.MeshBasicMaterial({visible:false}));
-          hp.rotation.x=-Math.PI/2;
-          hp.position.set(axis.kind==='row'?PCX-2.4:px, .05, axis.kind==='row'?pz:plCZ+1.6);
+          hp.rotation.copy(m.rotation);
+          hp.position.set(px,.05,pz);
           hp.userData=Object.assign({cont:key},axis); grp.add(hp); rec.axisHits.push(hp); }
         return m; };
       // Labels clear the PLATE, not the grid. Butting them to the grid put long names half on the plate and
